@@ -1,17 +1,18 @@
-# tapestry
+# Tapestry
 
-Distributed presentation and human-inspection harness: a television becomes
-a network-addressable perceptual terminal, never an agent workstation.
+Tapestry coordinates human review of generated visual material. The desktop proof of concept sends an artefact to a simulated display, validates the transfer, and records the review. A host-testable webOS adapter exists, but this repository does not yet ship an installable LG TV app.
 
-- `tapestry-core` — versioned contracts: identity, sessions, artefacts,
-  reviews, telemetry and the TAP/1 protocol schema (Gate 0).
-- `tapestry-desktop` — the `tapestry` CLI and desktop coordination plane:
-  scoped credentials, Playbook drive adapter, Mesut lanes, knowledge
-  journal, loopback TAP transport, share tokens, temperature policy
-  (Gates 1–8 desktop plane).
+## Run the desktop proof of concept
 
 ```sh
-tapestry "Generate four visual concepts for the Tapestry home screen"
+cargo run -p tapestry-desktop -- "Generate four visual concepts for the Tapestry home screen"
+cargo test
 ```
 
-See each crate's README for module maps and gate status.
+The desktop flow uses a loopback endpoint called `lounge-loopback`, so you do not need a TV to exercise it. The preview material in this workflow is generated deterministically.
+
+| Component | Responsibility |
+| --- | --- |
+| [tapestry-core](tapestry-core/) | TAP/1 wire types, identities, sessions, artefacts, reviews and telemetry. |
+| [tapestry-desktop](tapestry-desktop/README.md) | Command-line entry point, transport, scoped credentials, review journal, sharing and resource policy. |
+| [tapestry-webos](tapestry-webos/README.md) | Receive-side identity and validation boundary for a future native webOS host. It does not render or discover peers. |
